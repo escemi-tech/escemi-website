@@ -87,7 +87,7 @@ jobs:
             core.info(`  Repository: ${repository}`);
             core.info(`  Run ID: ${runId}`);
 
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: artifact-token
         with:
           client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
@@ -148,7 +148,7 @@ jobs:
                 core.info(`Copied JSON resume file ${file} to ${destinationPath}`);
             }
 
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: generate-token
         with:
           client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
@@ -157,7 +157,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Create pull request with updated assets
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@af0bdd6313bd49aaf4a8a7f0de005fb0db856b03 # 4.3.3
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@fd66ce494a3ce4df1a2e57ba2b9683ae832a00a8 # 8.0.1
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
           branch: resumes-update
